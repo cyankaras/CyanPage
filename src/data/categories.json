@@ -1,0 +1,10 @@
+[
+  { "id": "ai", "name": "AI 与模型", "description": "AI 对话、模型评测与智能工具" },
+  { "id": "design", "name": "设计与创作", "description": "图片处理、视觉灵感与内容创作工具" },
+  { "id": "development", "name": "开发与技术", "description": "开发者社区与技术交流" },
+  { "id": "resources", "name": "软件与资源", "description": "软件推荐与互联网资源" },
+  { "id": "discovery", "name": "资讯与发现", "description": "热点资讯与优质站点发现" },
+  { "id": "privacy", "name": "网络与隐私工具", "description": "网络检测与私密文件传输" },
+  { "id": "web-ops", "name": "站长与 Web 运维", "description": "域名、主机与网站服务信息" },
+  { "id": "music", "name": "音乐", "description": "音乐发现与播放服务" }
+]
