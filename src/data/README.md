@@ -1,4 +1,4 @@
-# 导航数据约束
+# 导航数据说明
 
 本目录是导航站的唯一内容来源。修改 JSON 并提交到 Git 后，Cloudflare Pages 会在下次构建时发布更新。
 
@@ -6,7 +6,7 @@
 
 每个分类必须包含：
 
-- `id`：稳定、唯一的小写 kebab-case 标识，例如 `productivity`。
+- `id`：稳定、唯一的小写 kebab-case 标识，例如 `web-ops`。
 - `name`：页面中显示的分类名称，同时驱动分类 Tabs 和内容区标题。
 - `description`：分类用途的简短说明。
 
@@ -14,7 +14,7 @@
 
 ## sites.json
 
-每个项目必须包含：
+每个站点必须包含：
 
 - `id`：稳定、唯一的小写 kebab-case 标识。
 - `title`：项目显示名称。
