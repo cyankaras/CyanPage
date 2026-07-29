@@ -17,7 +17,7 @@ export default function RootLayout({
     <html lang="zh-CN" suppressHydrationWarning>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
-        <Script src="https://stat.yils.blog/script.js" data-website-id="bd0bf99a-d8ae-441e-9b11-be999eaaf551" strategy="afterInteractive" />
+        <Script src="https://stat.yils.blog/script.js" data-website-id="f89974be-ac13-4c4d-b88a-071fc951686c" strategy="afterInteractive" />
       </body>
     </html>
   );
