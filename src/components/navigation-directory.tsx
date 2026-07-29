@@ -5,6 +5,7 @@
 import Fuse from "fuse.js";
 import { ArrowUpRight, Bookmark, Search, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { trackSiteOpen } from "@/lib/umami";
 import type { Category, Site } from "@/types/navigation";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -186,7 +187,7 @@ function CategorySection({ category, sites }: { category: Category; sites: Site[
 
 function ProjectCard({ site, featured = false }: { site: Site; featured?: boolean }) {
   return (
-    <a href={site.url} target="_blank" rel="noreferrer" className={`group flex min-h-62 flex-col rounded-xl border bg-white p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:shadow-md dark:bg-stone-900 ${featured ? "border-emerald-300 dark:border-emerald-800" : "border-stone-200 hover:border-stone-300 dark:border-stone-800 dark:hover:border-stone-700"}`}>
+    <a href={site.url} target="_blank" rel="noreferrer" onClick={() => trackSiteOpen(site.title)} className={`group flex min-h-62 flex-col rounded-xl border bg-white p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:shadow-md dark:bg-stone-900 ${featured ? "border-emerald-300 dark:border-emerald-800" : "border-stone-200 hover:border-stone-300 dark:border-stone-800 dark:hover:border-stone-700"}`}>
       <div className="flex items-start justify-between gap-3">
         <ProjectIcon title={site.title} url={site.url} />
         {featured ? <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300"><Sparkles size={12} aria-hidden />精华</span> : <ArrowUpRight className="text-stone-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-stone-700 dark:group-hover:text-stone-200" size={18} aria-hidden />}
