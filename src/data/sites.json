@@ -1,12 +1,11 @@
 [
   { "id": "kimi", "title": "Kimi", "url": "https://www.kimi.com/", "description": "长文本处理与搜索能力兼备的 AI 助手。", "categoryId": "ai", "tags": ["AI 对话", "助手"], "featured": false },
-  { "id": "google-gemini", "title": "Google Gemini", "url": "https://gemini.google.com/app", "description": "Google 推出的多模态 AI 助手。", "categoryId": "ai", "tags": ["AI 对话", "Google"], "featured": false },
-  { "id": "tencent-yuanbao", "title": "腾讯元宝", "url": "https://yuanbao.tencent.com/chat/naQivTmsDa", "description": "腾讯提供的智能问答与创作助手。", "categoryId": "ai", "tags": ["AI 对话", "腾讯"], "featured": false },
   { "id": "doubao", "title": "豆包", "url": "https://www.doubao.com/chat/", "description": "字节跳动推出的 AI 对话助手。", "categoryId": "ai", "tags": ["AI 对话", "字节跳动"], "featured": false },
+  { "id": "tencent-yuanbao", "title": "腾讯元宝", "url": "https://yuanbao.tencent.com/chat/naQivTmsDa", "description": "腾讯提供的智能问答与创作助手。", "categoryId": "ai", "tags": ["AI 对话", "腾讯"], "featured": false },
+  { "id": "google-gemini", "title": "Google Gemini", "url": "https://gemini.google.com/app", "description": "Google 推出的多模态 AI 助手。", "categoryId": "ai", "tags": ["AI 对话", "Google"], "featured": false },
   { "id": "claude", "title": "Claude", "url": "https://claude.ai/new", "description": "Anthropic 推出的 AI 助手。", "categoryId": "ai", "tags": ["AI 对话", "Anthropic"], "featured": false },
   { "id": "artificial-analysis", "title": "Artificial Analysis", "url": "https://artificialanalysis.ai/", "description": "比较 AI 模型与 API 服务能力、价格和性能的分析平台。", "categoryId": "ai", "tags": ["模型评测", "API", "分析"], "featured": false },
   { "id": "photokit", "title": "PhotoKit", "url": "https://photokit.com/?lang=zh", "description": "在线图片编辑、抠图与修图工具。", "categoryId": "design", "tags": ["图片编辑", "在线工具"], "featured": false },
-  { "id": "bizhihui", "title": "壁纸汇", "url": "https://www.bizhihui.com/", "description": "提供电脑、手机与高清壁纸的图片站点。", "categoryId": "design", "tags": ["壁纸", "图片"], "featured": false },
   { "id": "easy-design", "title": "简单设计 EasyDesign", "url": "https://jiandan.link/", "description": "收集简洁实用的设计资源与灵感。", "categoryId": "design", "tags": ["设计资源", "灵感"], "featured": false },
   { "id": "firefly-card", "title": "流光卡片", "url": "https://fireflycard.shushiai.com/zh/edit?temp=code", "description": "将文字制作成适合分享的创意卡片图片。", "categoryId": "design", "tags": ["文字卡片", "图片生成"], "featured": false },
   { "id": "linux-do", "title": "Linux DO", "url": "https://linux.do/", "description": "面向开发者与技术爱好者的交流社区。", "categoryId": "development", "tags": ["开发者社区", "技术交流"], "featured": false },
@@ -15,8 +14,9 @@
   { "id": "freeziyuan", "title": "小众资源网", "url": "https://www.freeziyuan.com/", "description": "专注分享互联网小众稀缺资源。", "categoryId": "resources", "tags": ["资源", "软件"], "featured": true },
   { "id": "news-now", "title": "NewsNow", "url": "https://newsnow.busiyi.world/", "description": "聚合多个来源的实时热门资讯。", "categoryId": "discovery", "tags": ["热点", "资讯聚合"], "featured": false },
   { "id": "blog-finder", "title": "BlogFinder", "url": "https://bf.zzxworld.com/", "description": "发现和订阅独立博客内容的平台。", "categoryId": "discovery", "tags": ["博客", "发现"], "featured": false },
-  { "id": "ip-leak", "title": "IPLeak", "url": "https://ipleak.net/#webrtcleak", "description": "检测浏览器可能泄露的 IP、DNS 与 WebRTC 信息。", "categoryId": "privacy", "tags": ["隐私检测", "WebRTC"], "featured": false },
-  { "id": "wormhole", "title": "Wormhole", "url": "https://wormhole.app/", "description": "无需注册即可进行私密文件传输的工具。", "categoryId": "privacy", "tags": ["文件传输", "隐私"], "featured": false },
-  { "id": "idc-flare", "title": "IDC Flare", "url": "https://idcflare.com/", "description": "汇集域名、主机与网站服务信息的站点。", "categoryId": "web-ops", "tags": ["域名", "主机"], "featured": false },
-  { "id": "dreamrabbit-music", "title": "梦兔音乐（DreamRabbit Music）", "url": "https://music.dreamrabbit.top/", "description": "你的专属音乐补给站。", "categoryId": "music", "tags": ["音乐", "DreamRabbit"], "featured": true }
+  { "id": "dreamrabbit-music", "title": "梦兔音乐（DreamRabbit Music）", "url": "https://music.dreamrabbit.top/", "description": "你的专属音乐补给站。", "categoryId": "entertainment", "tags": ["音乐", "DreamRabbit"], "featured": true },
+  { "id": "ip-leak", "title": "IPLeak", "url": "https://ipleak.net/#webrtcleak", "description": "检测浏览器可能泄露的 IP、DNS 与 WebRTC 信息。", "categoryId": "network-tools", "tags": ["隐私检测", "WebRTC"], "featured": false },
+  { "id": "wormhole", "title": "Wormhole", "url": "https://wormhole.app/", "description": "无需注册即可进行私密文件传输的工具。", "categoryId": "network-tools", "tags": ["文件传输", "隐私"], "featured": false },
+  { "id": "idc-flare", "title": "IDC Flare", "url": "https://idcflare.com/", "description": "汇集域名、主机与网站服务信息的站点。", "categoryId": "network-tools", "tags": ["域名", "主机"], "featured": false },
+  { "id": "bizhihui", "title": "壁纸汇", "url": "https://www.bizhihui.com/", "description": "提供电脑、手机与高清壁纸的图片站点。", "categoryId": "assets", "tags": ["壁纸", "图片"], "featured": false }
 ]

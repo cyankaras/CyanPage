@@ -14,7 +14,7 @@ export function ThemeToggle() {
   const label = isDark ? "切换到浅色模式" : "切换到深色模式";
 
   return (
-    <button type="button" onClick={() => setTheme(isDark ? "light" : "dark")} className="grid size-10 place-items-center border border-stone-300 bg-white text-stone-700 transition-colors hover:border-emerald-600 hover:text-emerald-700 disabled:cursor-wait dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-emerald-400 dark:hover:text-emerald-300" aria-label={label} title={label} disabled={!mounted}>
+    <button type="button" onClick={() => setTheme(isDark ? "light" : "dark")} className="grid size-10 place-items-center rounded-lg text-stone-600 transition-colors hover:bg-stone-200 hover:text-stone-950 disabled:cursor-wait dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white" aria-label={label} title={label} disabled={!mounted}>
       {isDark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
     </button>
   );

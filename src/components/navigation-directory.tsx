@@ -95,10 +95,6 @@ export function NavigationDirectory({ categories, sites }: NavigationDirectoryPr
 
       <main id="top">
         <section ref={heroRef} className="flex min-h-[320px] scroll-mt-16 flex-col items-center justify-center border-b border-stone-200 px-5 pt-16 text-center dark:border-stone-800 sm:min-h-[340px] sm:px-8">
-          <div className="mb-4 flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-            <Sparkles size={16} aria-hidden />
-            PERSONAL BOOKMARKS
-          </div>
           <h1 className="text-4xl font-bold sm:text-5xl">梦兔导航</h1>
           <p className="mt-4 text-base text-stone-600 dark:text-stone-400 sm:text-lg">常用网站、工具与灵感收集</p>
           <label className="relative mt-8 block w-full max-w-2xl text-left">
