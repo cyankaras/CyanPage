@@ -157,6 +157,7 @@ function CategoryTab({ active, label, onClick }: { active: boolean; label: strin
 function CategorySection({ category, sites }: { category: Category; sites: Site[] }) {
   const featuredSites = sites.filter((site) => site.featured);
   const normalSites = sites.filter((site) => !site.featured);
+  const orderedSites = [...featuredSites, ...normalSites];
 
   return (
     <section id={`category-${category.id}`} className="scroll-mt-36">
@@ -164,19 +165,9 @@ function CategorySection({ category, sites }: { category: Category; sites: Site[
         <h2 className="text-2xl font-bold">{category.name}</h2>
         <p className="text-sm text-stone-500 dark:text-stone-400">{category.description}</p>
       </div>
-      {featuredSites.length > 0 && (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {featuredSites.map((site) => <ProjectCard key={site.id} site={site} featured />)}
-        </div>
-      )}
-      {normalSites.length > 0 && (
-        <>
-          {featuredSites.length > 0 && <h3 className="mt-8 mb-4 text-sm font-semibold text-stone-500 dark:text-stone-400">更多站点</h3>}
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {normalSites.map((site) => <ProjectCard key={site.id} site={site} />)}
-          </div>
-        </>
-      )}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {orderedSites.map((site) => <ProjectCard key={site.id} site={site} featured={site.featured} />)}
+      </div>
     </section>
   );
 }
