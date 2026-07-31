@@ -38,7 +38,7 @@ pnpm build
 
 分类和站点数据分别位于 `src/data/categories.json` 与 `src/data/sites.json`。字段说明、精华标记和图标来源见 [src/data/README.md](src/data/README.md)。
 
-当前导航包含 AI 与模型、设计与创作、开发与技术、软件与资源、资讯与发现、网络与隐私工具、站长与 Web 运维、音乐共 8 个分类。
+当前导航包含软件与资源、影音娱乐、AI 与模型、设计与创作、开发与技术、资讯与发现、网络服务、文件中转和素材与壁纸共 9 个分类。
 
 页面仅通过 `src/lib/navigation-data.ts` 读取数据，新增内容时应保持分类 ID、站点 ID 和 URL 的有效性。数据校验会拒绝重复 ID、未定义分类和非 HTTPS 链接。
 

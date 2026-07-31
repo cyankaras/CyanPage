@@ -5,6 +5,7 @@
   { "id": "design", "name": "设计与创作", "description": "图片处理、视觉灵感与内容创作工具" },
   { "id": "development", "name": "开发与技术", "description": "开发者社区与技术交流" },
   { "id": "discovery", "name": "资讯与发现", "description": "热点资讯与优质站点发现" },
-  { "id": "network-tools", "name": "网络工具", "description": "网络检测、文件传输与站长运维工具" },
+  { "id": "network-tools", "name": "网络服务", "description": "网络检测、代理、临时邮箱与常用在线服务" },
+  { "id": "file-transfer", "name": "文件中转", "description": "临时分享、加密传输与跨设备文件中转服务" },
   { "id": "assets", "name": "素材与壁纸", "description": "壁纸、图片素材等视觉资源站点" }
 ]
