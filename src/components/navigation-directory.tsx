@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Fuse from "fuse.js";
-import { ArrowUpRight, Bookmark, Search, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Search, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { trackSiteOpen } from "@/lib/umami";
 import type { Category, Site } from "@/types/navigation";
@@ -81,7 +81,7 @@ export function NavigationDirectory({ categories, sites }: NavigationDirectoryPr
       <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-stone-200/80 bg-stone-50/85 backdrop-blur-md dark:border-stone-800/80 dark:bg-[#141516]/85">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-5 sm:px-8">
           <a href="#top" onClick={(event) => { event.preventDefault(); scrollToCategory(allCategories); }} className="flex items-center gap-2 font-semibold">
-            <span className="grid size-8 place-items-center rounded-lg bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-950"><Bookmark size={16} fill="currentColor" aria-hidden /></span>
+            <BrandMark />
             <span>梦兔导航</span>
           </a>
           <div className="flex items-center gap-2">
@@ -198,6 +198,14 @@ function ProjectIcon({ title, url }: { title: string; url: string }) {
   }
 
   return <img src={faviconUrl} alt="" onError={() => setFailed(true)} className="size-11 shrink-0 rounded-lg border border-stone-200 bg-white p-1 dark:border-stone-700 dark:bg-stone-950" />;
+}
+
+function BrandMark() {
+  return (
+    <span className="grid size-8 shrink-0 place-items-center overflow-hidden" aria-hidden>
+      <img src="/logo/leaf-header-64.png" alt="" className="size-8 object-contain" />
+    </span>
+  );
 }
 
 function GitHubIcon() {
