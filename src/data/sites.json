@@ -9,6 +9,8 @@
   { "id": "firefly-card", "title": "流光卡片", "url": "https://fireflycard.shushiai.com/zh/edit?temp=code", "description": "一键把文字排版成适合发朋友圈、小红书的美观分享卡片图。", "categoryId": "design", "tags": ["文字卡片", "图片生成"], "featured": false },
   { "id": "linux-do", "title": "Linux DO", "url": "https://linux.do/", "description": "面向开发者与技术爱好者的交流社区。", "categoryId": "development", "tags": ["开发者社区", "技术交流"], "featured": false },
   { "id": "open-github-community", "title": "Open GitHub 社区", "url": "https://open.itc.cn/", "description": "围绕 GitHub 与开源技术的中文社区。", "categoryId": "development", "tags": ["GitHub", "开源社区"], "featured": false },
+  { "id": "github", "title": "GitHub", "url": "https://github.com/", "description": "全球主流的 Git 代码托管与开源协作平台，适合发现、管理和参与开源项目。", "categoryId": "development", "tags": ["GitHub", "代码托管", "开源"], "featured": false },
+  { "id": "gitee", "title": "Gitee", "url": "https://gitee.com/", "description": "面向国内开发者的 Git 代码托管与研发协作平台，支持开源项目和团队协作。", "categoryId": "development", "tags": ["Gitee", "代码托管", "开源"], "featured": false },
   { "id": "ghxi", "title": "果核剥壳", "url": "https://www.ghxi.com/", "description": "还原软件的本质，主要提供各类纯净版软件安装包，去广告去捆绑，下载即用。", "categoryId": "resources", "tags": ["软件", "资源"], "featured": false },
   { "id": "freeziyuan", "title": "小众资源网", "url": "https://www.freeziyuan.com/", "description": "专注分享互联网小众稀缺资源。", "categoryId": "resources", "tags": ["资源", "软件"], "featured": true },
   { "id": "news-now", "title": "NewsNow", "url": "https://newsnow.busiyi.world/", "description": "多平台热榜一屏聚合，微博、知乎、V2EX 等热点同时刷新不用来回切换。", "categoryId": "discovery", "tags": ["热点", "资讯聚合"], "featured": false },
@@ -16,8 +18,10 @@
   { "id": "ip-leak", "title": "IPLeak", "url": "https://ipleak.net/#webrtcleak", "description": "一键检测浏览器是否泄露真实 IP、DNS 与 WebRTC 信息，VPN/代理用户自查必备。", "categoryId": "network-tools", "tags": ["隐私检测", "WebRTC"], "featured": false },
   { "id": "wormhole", "title": "Wormhole", "url": "https://wormhole.app/", "description": "免注册、端到端加密的临时文件传输，链接过期自动焚毁，不留痕迹。", "categoryId": "file-transfer", "tags": ["文件传输", "隐私"], "featured": false },
   { "id": "bizhihui", "title": "壁纸汇", "url": "https://www.bizhihui.com/", "description": "分类齐全的高清壁纸库，电脑、手机、多分辨率素材一站找齐。", "categoryId": "assets", "tags": ["壁纸", "图片"], "featured": false },
+  { "id": "haowallpaper", "title": "哲风壁纸", "url": "https://haowallpaper.com/", "description": "专注动态壁纸资源，4K高清素材+桌面客户端，一键换新桌面。", "categoryId": "assets", "tags": ["动态壁纸", "4K壁纸", "桌面"], "featured": false },
   { "id": "mtyyw", "title": "麦田音乐网", "url": "https://www.mtyyw.com/", "description": "用一首歌配一段文字，像翻一本音乐日记，适合想静下来的时候慢慢读、慢慢听。", "categoryId": "entertainment", "tags": ["音乐推荐", "小众音乐", "博客"], "featured": false },
   { "id": "musicbox", "title": "昔枫音乐盒", "url": "https://mu-jie.cc/musicBox/", "description": "在线听歌体验流畅，内置海量歌单，想听什么风格直接翻歌单就够了。", "categoryId": "entertainment", "tags": ["音乐", "在线听歌", "歌单"], "featured": false },
   { "id": "toomic", "title": "Toomic", "url": "https://www.toomic.com/", "description": "专注 LRC 歌词搜索下载，支持歌曲在线试听，快速获取歌词资源，适合音乐收藏使用。", "categoryId": "entertainment", "tags": ["歌词搜索", "LRC", "在线听歌"], "featured": false },
+  { "id": "jpmom", "title": "豆荚盘影视资源站", "url": "https://www.jpmom.com/", "description": "聚合电影、电视剧、动漫等影视的夸克、百度和迅雷网盘资源信息。", "categoryId": "entertainment", "tags": ["影视资源", "网盘资源", "电影电视剧"], "featured": false },
   { "id": "dreamrabbit-music", "title": "梦兔音乐（DreamRabbit Music）", "url": "https://music.dreamrabbit.top/", "description": "提供高品质音乐搜索，主打网盘直链下载，适合囤歌、拷 U 盘的音乐收藏用户。", "categoryId": "entertainment", "tags": ["音乐", "网盘下载", "DreamRabbit"], "featured": true }
 ]
