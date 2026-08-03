@@ -96,7 +96,7 @@ export function NavigationDirectory({ categories, sites }: NavigationDirectoryPr
       <main id="top">
         <section ref={heroRef} className="flex min-h-[320px] scroll-mt-16 flex-col items-center justify-center border-b border-stone-200 px-5 pt-16 text-center dark:border-stone-800 sm:min-h-[340px] sm:px-8">
           <h1 className="text-4xl font-bold sm:text-5xl">梦兔导航</h1>
-          <p className="mt-4 text-base text-stone-600 dark:text-stone-400 sm:text-lg">常用网站、工具与灵感收集</p>
+          <p className="mt-4 text-base text-stone-600 dark:text-stone-400 sm:text-lg">一个持续筛选优质网站的小众导航站。</p>
           <label className="relative mt-8 block w-full max-w-2xl text-left">
             <Search className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-stone-400" size={20} aria-hidden />
             <input value={query} onChange={(event) => setQuery(event.target.value)} type="search" placeholder="搜索站点、描述或标签" className="h-13 w-full rounded-xl border border-stone-300 bg-white py-3 pr-12 pl-12 text-base shadow-sm outline-none transition-[border-color,box-shadow] placeholder:text-stone-400 focus:border-stone-500 focus:ring-4 focus:ring-stone-200/70 dark:border-stone-700 dark:bg-stone-900 dark:placeholder:text-stone-500 dark:focus:border-stone-500 dark:focus:ring-stone-800" />

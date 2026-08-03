@@ -1,64 +1,27 @@
-# 梦兔导航
+# 梦兔导航 <img src="public/logo/leaf-header-64.png" width="32" alt="" />
 
-一个由本地 JSON 驱动的个人网页导航站，用于收集常用网站、工具与灵感。项目使用 Next.js 静态导出模式，不使用 API 路由、服务端数据请求或数据库。
+一个持续筛选优质网站的小众导航站。
+
+## 在线访问
+
+**https://www.dreamrabbit.top**
 
 ## 功能
 
-- 按分类浏览站点，支持锚点滚动与当前分类高亮。
-- 使用 Fuse.js 在浏览器内搜索站点名称、描述和标签。
-- 支持浅色、深色与系统主题。
-- 从站点域名通过 favicon.im 动态获取图标，失败时回退为首字母。
-- 精华站点显示独立徽标；精华数量和每个分类的站点数量均不设限制。
+- 分类浏览 + 站内搜索，支持主题切换，带来更好的浏览体验
+- 界面简单干净，打开即用
+- 站点用途描述精确，辅助用户快速定位目标
+- 站点数据由人工收集和审核，精选各类优质网站，亲测好用
+- 每个领域/用途只呈现验证过的优质选择，以质取胜
 
-## 技术栈
+## 预览
 
-- Next.js App Router + TypeScript
-- Tailwind CSS 4
-- Fuse.js：浏览器内模糊搜索
-- next-themes：深浅主题切换
-- 本地 JSON：导航站点内容由 Git 管理
+![梦兔导航截图](docs/images/dreamrabbit-home.png)
 
-## 开发
+## 收录标准
 
-```bash
-pnpm install
-pnpm dev
-```
+- **只收精品**：每类用途只推荐验证过、值得信赖的网站
+- **一主一备**：每个方向最多保留一个主推荐和一个备用
+- **长期运营**：优先收录持续更新、稳定运营的网站，降低后续失效概率
 
-本地开发地址为 `http://localhost:3000`。
-
-```bash
-pnpm lint
-pnpm build
-```
-
-生产构建会生成 `out/` 目录。该目录为部署产物，不应手工编辑或提交。
-
-## 内容维护
-
-分类和站点数据分别位于 `src/data/categories.json` 与 `src/data/sites.json`。字段说明、精华标记和图标来源见 [src/data/README.md](src/data/README.md)。
-
-当前导航包含软件与资源、影音娱乐、AI 与模型、设计与创作、开发与技术、资讯与发现、网络服务、文件中转和素材与壁纸共 9 个分类。
-
-页面仅通过 `src/lib/navigation-data.ts` 读取数据，新增内容时应保持分类 ID、站点 ID 和 URL 的有效性。数据校验会拒绝重复 ID、未定义分类和非 HTTPS 链接。
-
-仅将适合公开展示的 HTTPS 链接写入数据文件。账户后台、项目仪表盘、私有分享链接和待审核资源不应提交到仓库。
-
-## Cloudflare Pages
-
-将 GitHub 仓库连接到 Cloudflare Pages，并使用以下配置：
-
-- Framework preset：`Next.js (Static HTML Export)` 或 `None`
-- Build command：`pnpm build`
-- Build output directory：`out`
-- Node.js version：`22`
-
-每次推送到已配置的生产分支，Cloudflare Pages 都会重新构建并发布静态资源。不要启用需要 Next.js 服务端运行时的适配器或 Functions。
-
-## 项目约束
-
-- 保持 `next.config.ts` 中的 `output: "export"`。
-- 站点数据只保存在 `src/data/*.json`，不引入数据库或运行时远程数据源。
-- 新功能应优先使用浏览器 API 或静态构建期数据；不能依赖 Next.js 服务端能力。
-- 外部链接必须使用 `target="_blank"` 和安全的 `rel` 属性。
-- 项目图标从项目 URL 派生的 favicon.im 服务获取；请求失败时回退为首字母占位。
+想推荐符合以上标准的网站？欢迎提 [Issue](https://github.com/wuiyan/dreamrabbit/issues/new)，说明网站链接和推荐理由，我会人工核实后决定是否收录。
