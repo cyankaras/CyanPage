@@ -6,6 +6,7 @@
   { "id": "claude", "title": "Claude", "url": "https://claude.ai/new", "description": "长文写作逻辑清晰，代码生成准确率高，指令理解到位，回答风格稳重不啰嗦。", "categoryId": "ai", "tags": ["AI 对话", "Anthropic"], "featured": false },
   { "id": "artificial-analysis", "title": "Artificial Analysis", "url": "https://artificialanalysis.ai/", "description": "比较 AI 模型与 API 服务能力、价格和性能的分析平台。", "categoryId": "ai", "tags": ["模型评测", "API", "分析"], "featured": false },
   { "id": "photokit", "title": "PhotoKit", "url": "https://photokit.com/?lang=zh", "description": "在线图片编辑、抠图与修图工具。", "categoryId": "design", "tags": ["图片编辑", "在线工具"], "featured": false },
+  { "id": "zaixianps", "title": "在线PS", "url": "https://www.zaixianps.cc/ps/", "description": "免安装的网页版 Photoshop，支持 PSD 等主流格式，图片在本地浏览器处理，兼顾隐私与效率。", "categoryId": "design", "tags": ["在线PS", "图片编辑", "抠图修图"], "featured": false },
   { "id": "firefly-card", "title": "流光卡片", "url": "https://fireflycard.shushiai.com/zh/edit?temp=code", "description": "一键把文字排版成适合发朋友圈、小红书的美观分享卡片图。", "categoryId": "design", "tags": ["文字卡片", "图片生成"], "featured": false },
   { "id": "linux-do", "title": "Linux DO", "url": "https://linux.do/", "description": "面向开发者与技术爱好者的交流社区。", "categoryId": "development", "tags": ["开发者社区", "技术交流"], "featured": true },
   { "id": "open-github-community", "title": "Open GitHub 社区", "url": "https://open.itc.cn/", "description": "围绕 GitHub 与开源技术的中文社区。", "categoryId": "development", "tags": ["GitHub", "开源社区"], "featured": false },
@@ -23,5 +24,9 @@
   { "id": "musicbox", "title": "昔枫音乐盒", "url": "https://mu-jie.cc/musicBox/", "description": "在线听歌体验流畅，内置海量歌单，想听什么风格直接翻歌单就够了。", "categoryId": "entertainment", "tags": ["音乐", "在线听歌", "歌单"], "featured": false },
   { "id": "toomic", "title": "Toomic", "url": "https://www.toomic.com/", "description": "专注 LRC 歌词搜索下载，支持歌曲在线试听，快速获取歌词资源，适合音乐收藏使用。", "categoryId": "entertainment", "tags": ["歌词搜索", "LRC", "在线听歌"], "featured": false },
   { "id": "jpmom", "title": "豆荚盘影视资源站", "url": "https://www.jpmom.com/", "description": "聚合电影、电视剧、动漫等影视的夸克、百度和迅雷网盘资源信息。", "categoryId": "entertainment", "tags": ["影视资源", "网盘资源", "电影电视剧"], "featured": false },
-  { "id": "dreamrabbit-music", "title": "梦兔音乐（DreamRabbit Music）", "url": "https://music.dreamrabbit.top/", "description": "提供高品质音乐搜索，主打网盘直链下载，适合囤歌、拷 U 盘的音乐收藏用户。", "categoryId": "entertainment", "tags": ["音乐", "网盘下载", "DreamRabbit"], "featured": true }
+  { "id": "dreamrabbit-music", "title": "梦兔音乐（DreamRabbit Music）", "url": "https://music.dreamrabbit.top/", "description": "提供高品质音乐搜索，主打网盘直链下载，适合囤歌、拷 U 盘的音乐收藏用户。", "categoryId": "entertainment", "tags": ["音乐", "网盘下载", "DreamRabbit"], "featured": true },
+  { "id": "doocs-md", "title": "Doocs MD", "url": "https://md.doocs.org/", "description": "简洁易用的微信公众号 Markdown 编辑器，支持主题样式、图表渲染与 AI 辅助创作，告别反复调整排版。", "categoryId": "design", "tags": ["Markdown编辑器", "公众号排版", "内容创作"], "featured": false },
+  { "id": "mineru-extractor", "title": "MinerU 文档解析", "url": "https://mineru.net/OpenSourceTools/Extractor", "description": "面向 Agent 与 RAG 场景的智能文档解析工具，可将 PDF、Word、PPT 等转换为结构化 Markdown / JSON。", "categoryId": "ai", "tags": ["文档解析", "PDF转Markdown", "AI工具"], "featured": false },
+  { "id": "haoweichi-gmail", "title": "临时Gmail邮箱", "url": "https://www.haoweichi.com/mail?gmail", "description": "免注册的临时 Gmail 邮箱生成工具，用于接收验证码和一次性注册信息。", "categoryId": "network-tools", "tags": ["临时邮箱", "Gmail", "隐私保护"], "featured": false },
+  { "id": "haoweichi-identity", "title": "好维持身份生成器", "url": "https://www.haoweichi.com/user", "description": "在线生成各国虚拟身份信息，含姓名、地址、邮箱等字段，适合测试与演示场景使用。", "categoryId": "network-tools", "tags": ["身份生成", "测试数据"], "featured": false }
 ]
