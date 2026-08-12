@@ -30,5 +30,6 @@
   { "id": "haoweichi-gmail", "title": "临时Gmail邮箱", "url": "https://www.haoweichi.com/mail?gmail", "description": "免注册的临时 Gmail 邮箱生成工具，用于接收验证码和一次性注册信息。", "categoryId": "network-tools", "tags": ["临时邮箱", "Gmail", "隐私保护"], "featured": false },
   { "id": "haoweichi-identity", "title": "好维持身份生成器", "url": "https://www.haoweichi.com/user", "description": "在线生成各国虚拟身份信息，含姓名、地址、邮箱等字段，适合测试与演示场景使用。", "categoryId": "network-tools", "tags": ["身份生成", "测试数据"], "featured": false },
   { "id": "pdf24-tools", "title": "PDF24 Tools", "url": "https://tools.pdf24.org/zh/", "description": "免费在线 PDF 工具箱，合并、压缩、转换、加密、提取图片等 80 余项功能一站搞定，无需注册。", "categoryId": "resources", "tags": ["PDF工具", "文件转换", "免费"], "featured": false },
-  { "id": "kanju-ai", "title": "看剧AI", "url": "https://kanju25.com/", "description": "影视搜索与内容发现工具，支持电影、电视剧、动漫、综艺片库浏览，内置 AI 智能推荐。", "categoryId": "entertainment", "tags": ["在线看剧", "AI推荐", "影视搜索"], "featured": true }
+  { "id": "kanju-ai", "title": "看剧AI", "url": "https://kanju25.com/", "description": "影视搜索与内容发现工具，支持电影、电视剧、动漫、综艺片库浏览，内置 AI 智能推荐。", "categoryId": "entertainment", "tags": ["在线看剧", "AI推荐", "影视搜索"], "featured": true },
+  { "id": "excalidraw", "title": "Excalidraw", "url": "https://excalidraw.com/", "description": "开源手绘风格白板工具，无限画布，支持流程图、示意图绘制与多人实时协作，导出 PNG/SVG 均可。", "categoryId": "design", "tags": ["手绘白板", "流程图", "开源"], "featured": false }
 ]
