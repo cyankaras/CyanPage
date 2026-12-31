@@ -2,9 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element */
 
-import Fuse from "fuse.js";
 import { ArrowUpRight, Search, Sparkles, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { trackSiteOpen } from "@/lib/umami";
 import type { Category, Site } from "@/types/navigation";
 import { ThemeToggle } from "./theme-toggle";
@@ -16,29 +15,24 @@ type NavigationDirectoryProps = {
 
 const allCategories = "all";
 const githubRepository = "https://github.com/wuiyan/dreamrabbit";
+const bingSearchUrl = "https://www.bing.com/search";
 
 export function NavigationDirectory({ categories, sites }: NavigationDirectoryProps) {
   const heroRef = useRef<HTMLElement>(null);
   const [query, setQuery] = useState("");
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
-  const normalizedQuery = query.trim();
-  const matchedSites = normalizedQuery
-    ? new Fuse(sites, {
-        keys: ["title", "description", "tags"],
-        threshold: 0.35,
-        ignoreLocation: true,
-      })
-        .search(normalizedQuery)
-        .map(({ item }) => item)
-    : sites;
   const groups = categories
     .map((category) => ({
       category,
-      sites: matchedSites.filter((site) => site.categoryId === category.id),
+      sites: sites.filter((site) => site.categoryId === category.id),
     }))
     .filter((group) => group.sites.length > 0);
   const visibleCategoryKey = groups.map((group) => group.category.id).join("|");
   const activeTab = activeCategoryId ?? allCategories;
+
+  function handleBingSearch(event: FormEvent<HTMLFormElement>) {
+    if (!query.trim()) event.preventDefault();
+  }
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -82,7 +76,7 @@ export function NavigationDirectory({ categories, sites }: NavigationDirectoryPr
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-5 sm:px-8">
           <a href="#top" onClick={(event) => { event.preventDefault(); scrollToCategory(allCategories); }} className="flex items-center gap-2 font-semibold">
             <BrandMark />
-            <span>梦兔导航</span>
+            <span>CyanPage</span>
           </a>
           <div className="flex items-center gap-2">
             <ThemeToggle />
@@ -95,21 +89,27 @@ export function NavigationDirectory({ categories, sites }: NavigationDirectoryPr
 
       <main id="top">
         <section ref={heroRef} className="flex min-h-[320px] scroll-mt-16 flex-col items-center justify-center border-b border-stone-200 px-5 pt-16 text-center dark:border-stone-800 sm:min-h-[340px] sm:px-8">
-          <h1 className="text-4xl font-bold sm:text-5xl">梦兔导航</h1>
+          <h1 className="text-4xl font-bold sm:text-5xl">CyanPage</h1>
           <p className="mt-4 text-base text-stone-600 dark:text-stone-400 sm:text-lg">一个持续筛选优质网站的小众导航站。</p>
-          <label className="relative mt-8 block w-full max-w-2xl text-left">
-            <Search className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-stone-400" size={20} aria-hidden />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} type="search" placeholder="搜索站点、描述或标签" className="h-13 w-full rounded-xl border border-stone-300 bg-white py-3 pr-12 pl-12 text-base shadow-sm outline-none transition-[border-color,box-shadow] placeholder:text-stone-400 focus:border-stone-500 focus:ring-4 focus:ring-stone-200/70 dark:border-stone-700 dark:bg-stone-900 dark:placeholder:text-stone-500 dark:focus:border-stone-500 dark:focus:ring-stone-800" />
-            {query && (
-              <button type="button" onClick={() => setQuery("")} className="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-md text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-white" aria-label="清空搜索" title="清空搜索">
-                <X size={18} aria-hidden />
-              </button>
-            )}
-          </label>
+          <form action={bingSearchUrl} method="get" target="_blank" onSubmit={handleBingSearch} className="mt-8 flex w-full max-w-2xl flex-col gap-2 text-left sm:flex-row">
+            <label htmlFor="bing-search" className="sr-only">使用 Bing 搜索网页</label>
+            <div className="relative min-w-0 flex-1">
+              <Search className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-stone-400" size={20} aria-hidden />
+              <input id="bing-search" name="q" value={query} onChange={(event) => setQuery(event.target.value)} type="search" placeholder="使用 Bing 搜索网页" className="h-13 w-full rounded-xl border border-stone-300 bg-white py-3 pr-12 pl-12 text-base shadow-sm outline-none transition-[border-color,box-shadow] placeholder:text-stone-400 focus:border-stone-500 focus:ring-4 focus:ring-stone-200/70 dark:border-stone-700 dark:bg-stone-900 dark:placeholder:text-stone-500 dark:focus:border-stone-500 dark:focus:ring-stone-800" />
+              {query && (
+                <button type="button" onClick={() => setQuery("")} className="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-md text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-white" aria-label="清空搜索" title="清空搜索">
+                  <X size={18} aria-hidden />
+                </button>
+              )}
+            </div>
+            <button type="submit" disabled={!query.trim()} className="h-13 shrink-0 rounded-xl bg-stone-900 px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-white">
+              Bing 搜索
+            </button>
+          </form>
         </section>
 
         <nav className="sticky top-16 z-40 border-b border-stone-200 bg-stone-50/95 py-3 backdrop-blur-md dark:border-stone-800 dark:bg-[#141516]/95" aria-label="站点分类">
-          <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 sm:px-8">
+          <div className="mx-auto flex max-w-7xl gap-x-2 gap-y-3 flex-wrap px-5 sm:px-8">
             <CategoryTab active={activeTab === allCategories} label="全部" onClick={() => scrollToCategory(allCategories)} />
             {categories.map((category) => (
               <CategoryTab key={category.id} active={activeTab === category.id} label={category.name} onClick={() => scrollToCategory(category.id)} />
@@ -126,8 +126,7 @@ export function NavigationDirectory({ categories, sites }: NavigationDirectoryPr
             </div>
           ) : (
             <div className="rounded-xl border border-dashed border-stone-300 px-6 py-20 text-center dark:border-stone-700">
-              <p className="text-lg font-semibold">没有找到匹配的站点</p>
-              <button type="button" onClick={() => setQuery("")} className="mt-4 text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">清空搜索条件</button>
+              <p className="text-lg font-semibold">暂无站点数据</p>
             </div>
           )}
         </div>

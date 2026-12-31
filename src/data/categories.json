@@ -7,5 +7,10 @@
   { "id": "discovery", "name": "资讯与发现", "description": "热点资讯与优质站点发现" },
   { "id": "network-tools", "name": "网络服务", "description": "网络检测、代理、临时邮箱与常用在线服务" },
   { "id": "file-transfer", "name": "文件中转", "description": "临时分享、加密传输与跨设备文件中转服务" },
-  { "id": "assets", "name": "素材与壁纸", "description": "壁纸、图片素材等视觉资源站点" }
+  { "id": "assets", "name": "素材与壁纸", "description": "壁纸、图片素材等视觉资源站点" },
+  { "id": "games", "name": "游戏", "description": "游戏资源集散地" },
+  { "id": "wiki", "name": "百科与榜单", "description": "百科与榜单" },
+  { "id": "books", "name": "图书漫画", "description": "图书漫画" },
+  { "id": "tools", "name": "在线工具", "description": "在线工具" },
+  { "id": "forum", "name": "论坛", "description": "论坛" }
 ]
