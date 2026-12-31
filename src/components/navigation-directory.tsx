@@ -14,8 +14,9 @@ type NavigationDirectoryProps = {
 };
 
 const allCategories = "all";
-const githubRepository = "https://github.com/wuiyan/dreamrabbit";
+const githubRepository = "https://github.com/cyankaras/CyanPage";
 const bingSearchUrl = "https://www.bing.com/search";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function NavigationDirectory({ categories, sites }: NavigationDirectoryProps) {
   const heroRef = useRef<HTMLElement>(null);
@@ -202,7 +203,7 @@ function ProjectIcon({ title, url }: { title: string; url: string }) {
 function BrandMark() {
   return (
     <span className="grid size-8 shrink-0 place-items-center overflow-hidden" aria-hidden>
-      <img src="/logo/leaf-header-64.png" alt="" className="size-8 object-contain" />
+      <img src={`${basePath}/logo/leaf-header-64.png`} alt="" className="size-8 object-contain" />
     </span>
   );
 }
