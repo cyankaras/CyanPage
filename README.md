@@ -1,22 +1,35 @@
-# 梦兔导航 <img src="public/logo/leaf-header-64.png" width="32" alt="" />
+# CyanPage <img src="public/logo/leaf-header-64.png" width="32" alt="" />
 
 一个持续筛选优质网站的小众导航站。
 
-## 在线访问
-
-**https://www.dreamrabbit.top**
-
 ## 功能
 
-- 分类浏览 + Bing 搜索，支持主题切换，带来更好的浏览体验
-- 界面简单干净，打开即用
-- 站点用途描述精确，辅助用户快速定位目标
-- 站点数据由人工收集和审核，精选各类优质网站，亲测好用
-- 每个领域/用途只呈现验证过的优质选择，以质取胜
+- **分类浏览**：站点按用途分类展示，顶部标签可快速定位到对应分类
+- **Bing 搜索**：顶部搜索框调用 Bing 网页搜索，结果在新标签页打开
+- **精华推荐**：精选站点带「精华」标记并优先展示
+- **站点卡片**：展示站点图标、标题、描述和标签
+- **主题切换**：支持亮色 / 暗色主题
+- **静态导出**：构建产物为纯静态文件，可部署到任意静态托管平台
 
 ## 预览
 
-![梦兔导航截图](docs/images/dreamrabbit-home.png)
+![CyanPage 首页截图](docs/images/cyanpage-home.png)
+
+## 技术栈
+
+- Next.js 16（`output: "export"` 静态导出）
+- React 19 + TypeScript
+- Tailwind CSS 4
+- next-themes、lucide-react
+
+## 本地运行
+
+```bash
+pnpm install
+pnpm dev     # 启动开发服务器
+pnpm build   # 构建静态站点，产物输出到 out/
+pnpm lint    # 代码检查
+```
 
 ## 收录标准
 
@@ -24,7 +37,7 @@
 - **一主一备**：每个方向最多保留一个主推荐和一个备用
 - **长期运营**：优先收录持续更新、稳定运营的网站，降低后续失效概率
 
-想推荐符合以上标准的网站？欢迎提 [Issue](https://github.com/wuiyan/dreamrabbit/issues/new)，说明网站链接和推荐理由，我会人工核实后决定是否收录。
+想推荐符合以上标准的网站？欢迎提 [Issue](https://github.com/cyankaras/CyanPage/issues/new)，说明网站链接和推荐理由，我会人工核实后决定是否收录。
 
 ## 维护站点数据
 
@@ -56,4 +69,4 @@ npm run site -- validate
 npm run site -- undo
 ```
 
-工具会保持现有 JSON 的排版风格，只在原位置增减条目；写入前把原文件备份到 `src/data/.backups/`。改完数据后照常提交，Cloudflare Pages 构建时会自动发布。
+工具会保持现有 JSON 的排版风格，只在原位置增减条目；写入前把原文件备份到 `src/data/.backups/`。改完数据后重新构建并部署即可生效。
