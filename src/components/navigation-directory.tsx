@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { ArrowUpRight, Search, Sparkles, X } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { trackSiteOpen } from "@/lib/umami";
 import type { Category, Site } from "@/types/navigation";
 import { ThemeToggle } from "./theme-toggle";
@@ -14,28 +14,36 @@ type NavigationDirectoryProps = {
 };
 
 const allCategories = "all";
+const featuredFilter = "featured";
 const githubRepository = "https://github.com/cyankaras/CyanPage";
 const bingSearchUrl = "https://www.bing.com/search";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function NavigationDirectory({ categories, sites }: NavigationDirectoryProps) {
   const heroRef = useRef<HTMLElement>(null);
+  const directoryRef = useRef<HTMLDivElement>(null);
+  const pendingScrollRef = useRef<string | null>(null);
   const [query, setQuery] = useState("");
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
+  const [showFeaturedOnly, setShowFeaturedOnly] = useState(false);
+  const featuredSites = sites.filter((site) => site.featured);
+  const listedSites = showFeaturedOnly ? featuredSites : sites;
   const groups = categories
     .map((category) => ({
       category,
-      sites: sites.filter((site) => site.categoryId === category.id),
+      sites: listedSites.filter((site) => site.categoryId === category.id),
     }))
     .filter((group) => group.sites.length > 0);
   const visibleCategoryKey = groups.map((group) => group.category.id).join("|");
-  const activeTab = activeCategoryId ?? allCategories;
+  const activeTab = showFeaturedOnly ? featuredFilter : (activeCategoryId ?? allCategories);
 
   function handleBingSearch(event: FormEvent<HTMLFormElement>) {
     if (!query.trim()) event.preventDefault();
   }
 
   useEffect(() => {
+    if (showFeaturedOnly) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visibleEntries = entries
@@ -55,12 +63,42 @@ export function NavigationDirectory({ categories, sites }: NavigationDirectoryPr
     }
 
     return () => observer.disconnect();
-  }, [visibleCategoryKey]);
+  }, [showFeaturedOnly, visibleCategoryKey]);
+
+  // 从「精华」视图切回具体分类时，完整分类列表渲染完成后再滚动定位。
+  useEffect(() => {
+    if (showFeaturedOnly) return;
+    const pendingCategoryId = pendingScrollRef.current;
+    if (!pendingCategoryId) return;
+
+    pendingScrollRef.current = null;
+    const target = document.getElementById(`category-${pendingCategoryId}`);
+    if (target) {
+      setActiveCategoryId(pendingCategoryId);
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [showFeaturedOnly, visibleCategoryKey]);
+
+  function selectFeatured() {
+    pendingScrollRef.current = null;
+    setShowFeaturedOnly(true);
+    setActiveCategoryId(null);
+    directoryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   function scrollToCategory(categoryId: string) {
     if (categoryId === allCategories) {
+      pendingScrollRef.current = null;
+      setShowFeaturedOnly(false);
       setActiveCategoryId(null);
       heroRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (showFeaturedOnly) {
+      pendingScrollRef.current = categoryId;
+      setActiveCategoryId(categoryId);
+      setShowFeaturedOnly(false);
       return;
     }
 
@@ -109,16 +147,26 @@ export function NavigationDirectory({ categories, sites }: NavigationDirectoryPr
           </form>
         </section>
 
-        <nav className="sticky top-16 z-40 border-b border-stone-200 bg-stone-50/95 py-3 backdrop-blur-md dark:border-stone-800 dark:bg-[#141516]/95" aria-label="站点分类">
+        <nav className="sticky top-16 z-40 border-b border-stone-200 bg-stone-50/95 py-3 backdrop-blur-md dark:border-stone-800 dark:bg-[#141516]/95" aria-label="站点分类与筛选">
           <div className="mx-auto flex max-w-7xl gap-x-2 gap-y-3 flex-wrap px-5 sm:px-8">
             <CategoryTab active={activeTab === allCategories} label="全部" onClick={() => scrollToCategory(allCategories)} />
+            <CategoryTab active={activeTab === featuredFilter} label="精华" icon={<Sparkles size={14} aria-hidden />} onClick={selectFeatured} />
             {categories.map((category) => (
               <CategoryTab key={category.id} active={activeTab === category.id} label={category.name} onClick={() => scrollToCategory(category.id)} />
             ))}
           </div>
         </nav>
 
-        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+        <div ref={directoryRef} className="mx-auto max-w-7xl scroll-mt-36 px-5 py-12 sm:px-8 sm:py-16">
+          {showFeaturedOnly && (
+            <div className="mb-10 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-5 py-4 dark:border-emerald-900/70 dark:bg-emerald-950/30">
+              <p className="flex items-center gap-2 font-semibold text-emerald-800 dark:text-emerald-300">
+                <Sparkles size={16} aria-hidden />
+                精华站点
+              </p>
+              <p className="text-sm text-emerald-700/80 dark:text-emerald-400/80">共 {featuredSites.length} 个 · 按分类展示</p>
+            </div>
+          )}
           {groups.length > 0 ? (
             <div className="space-y-20">
               {groups.map(({ category, sites: categorySites }) => (
@@ -127,7 +175,12 @@ export function NavigationDirectory({ categories, sites }: NavigationDirectoryPr
             </div>
           ) : (
             <div className="rounded-xl border border-dashed border-stone-300 px-6 py-20 text-center dark:border-stone-700">
-              <p className="text-lg font-semibold">暂无站点数据</p>
+              <p className="text-lg font-semibold">{showFeaturedOnly ? "暂无精华站点" : "暂无站点数据"}</p>
+              {showFeaturedOnly && (
+                <button type="button" onClick={() => scrollToCategory(allCategories)} className="mt-4 text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+                  查看全部站点
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -146,10 +199,13 @@ export function NavigationDirectory({ categories, sites }: NavigationDirectoryPr
   );
 }
 
-function CategoryTab({ active, label, onClick }: { active: boolean; label: string; onClick: () => void }) {
+function CategoryTab({ active, label, icon, onClick }: { active: boolean; label: string; icon?: ReactNode; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={active} className={`h-9 shrink-0 rounded-full border px-4 text-sm font-medium transition-colors ${active ? "border-stone-900 bg-stone-900 text-white dark:border-stone-100 dark:bg-stone-100 dark:text-stone-950" : "border-stone-300 bg-white text-stone-600 hover:border-stone-500 hover:text-stone-950 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-stone-500 dark:hover:text-white"}`}>
-      {label}
+      <span className="inline-flex items-center gap-1">
+        {icon}
+        {label}
+      </span>
     </button>
   );
 }
